@@ -17,8 +17,12 @@ How would you explain to a budding developer what the drawbacks of using factory
 
 ## Response 1
 
+**Factory functions** in their simplest form, refer to a function that returns an object. 
+An analogy to understanding them would be to think of a factory, with a machine making toys. 
 
----
+While they are useful for **encapsulation**, factory functions are memory inefficient, since each object made will have it's own **methods**. This means that every time they are called, the same copy of a method is repeatedly created, which wastes memory.
+
+**Classes** would be a better alternative to factory functions, as each class uses a shared method, saving memory compared to factory functions, which produce a separate copy of a method every time they are called. 
 
 ## Prompt 2
 
@@ -26,8 +30,10 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 2
 
+When deciding to make a **property** or **method** private, it's important to consider the idea of consistency in our code. When a property/method is public, it can be modified by anyone, meaning that code that one may want to be strict, can be freely changed. When we want to make a property/method private, we use the `#` syntax. Making something private ensures that any modification to the code is not external, but rather only by class methods.
 
----
+In a real world scenario, if you had a `User` class with sensitive information such as passwords, home address, bank account numbers, social security information, would be a couple of the properties you'd want to keep private. Allowing external code to modify this information could cause serious harm to the information of people.
+
 
 ## Prompt 3
 
@@ -35,7 +41,9 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 3
 
----
+When deciding to make a **property** or **method** **static**, the main consideration should be when it relates to the class as a whole rather than an instance. It allows you to have **class-wide logic**, functionality that doesn't depend on any *individual* instance.
+
+Suppose you had a class `bankAccount` to track the users` bank accounts. While each **account** may have its own balance, the **bank** also has other rules and utilities that apply to *all* accounts.
 
 ## Prompt 4
 
@@ -56,3 +64,6 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+In the class `Vault`, we see that a private method `static` is created. The issue lies in the `listSecrets()` method directly returns the private `#secrets` array. This results in the ability for external code to modify internal, private data. If you were to use `.push()` or `.splice()`, you could modify them and break encapsulation.
+In order to fix this, you could simple have `listSecrets()` return a copy instead of the original.
